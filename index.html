@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Magical Birthday Card ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fdf8ed 0%, #fef5e6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .card-container {
+            perspective: 2000px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 400px;
+            height: 550px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 20px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .card.open {
+            width: 800px;
+            transform: rotateY(-180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotateY(0deg);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid #ffe6c4;
+            box-shadow: inset 0 0 0 6px #fffaf0, 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .flowers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.7;
+        }
+
+        .flower1 { top: 15px; left: 15px; transform: rotate(-15deg); }
+        .flower2 { top: 25px; right: 20px; transform: rotate(10deg); }
+        .flower3 { bottom: 90px; left: 8px; transform: rotate(-5deg); font-size: 1.6rem; }
+        .flower4 { bottom: 35px; right: 12px; transform: rotate(20deg); }
+        .flower5 { top: 100px; left: 5px; font-size: 1.4rem; opacity: 0.5; }
+        .flower6 { bottom: 130px; right: 5px; font-size: 1.5rem; }
+        .flower7 { top: 180px; right: 25px; font-size: 1.3rem; }
+        .flower8 { bottom: 170px; left: 20px; font-size: 1.4rem; }
+
+        .card-front h1 {
+            font-size: 3.5rem;
+            font-family: 'Brush Script MT', 'Great Vibes', cursive;
+            color: #e8a87c;
+            text-shadow: 2px 2px 0 #ffe0b5;
+            margin-bottom: 20px;
+            z-index: 2;
+            background: rgba(255,255,240,0.6);
+            padding: 8px 24px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+        }
+
+        .flap-icon {
+            font-size: 1.1rem;
+            margin-top: 50px;
+            animation: bounce 1.8s infinite;
+            cursor: pointer;
+            z-index: 2;
+            background: rgba(255,255,240,0.85);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #b97f5a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        .card-inner {
+            background: #fffef7;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: row;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px #fff0df, 0 8px 20px rgba(0,0,0,0.15);
+            width: 100%;
+            height: 100%;
+        }
+
+        .inner-left, .inner-right {
+            width: 50%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 30px 25px;
+        }
+
+        .inner-left {
+            background: #fffbf5;
+            border-right: 2px dashed #f0e0cd;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .inner-right {
+            background: #fffdf9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .inner-left::-webkit-scrollbar, .inner-right::-webkit-scrollbar {
+            width: 4px;
+        }
+        .inner-left::-webkit-scrollbar-track, .inner-right::-webkit-scrollbar-track {
+            background: #f0e5d8;
+            border-radius: 10px;
+        }
+        .inner-left::-webkit-scrollbar-thumb, .inner-right::-webkit-scrollbar-thumb {
+            background: #dbbc93;
+            border-radius: 10px;
+        }
+
+        .instruction-card {
+            background: #f9efe3;
+            border-radius: 24px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .main-text {
+            font-size: 1.2rem;
+            color: #5a3e2a;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .puzzle-link-btn {
+            display: inline-block;
+            background: #2d5f3e;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            cursor: pointer;
+            border: none;
+        }
+
+        .puzzle-link-btn:hover {
+            background: #1f4530;
+            transform: scale(1.02);
+        }
+
+        .puzzle-item {
+            background: #f9efe3;
+            border-radius: 18px;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #5a3e2a;
+            border-left: 4px solid #e6b17e;
+        }
+
+        .puzzle-item.solved {
+            background: #e2f0da;
+            border-left-color: #4caf50;
+            color: #2c6e2c;
+        }
+
+        .puzzle-number {
+            font-size: 0.9rem;
+            color: #b97f5a;
+            margin-bottom: 5px;
+        }
+
+        .reveal-btn {
+            display: inline-block;
+            background: #e6b17e;
+            color: #2c1a0c;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            cursor: pointer;
+            border: none;
+        }
+
+        .reveal-btn:hover {
+            background: #d49b62;
+            transform: scale(1.02);
+        }
+
+        .full-gift {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fff5e6, #ffe8d4);
+        }
+
+        .full-gift img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .answer-area {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .answer-input {
+            padding: 10px 14px;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: 2px solid #e9cba7;
+            background: white;
+            width: 200px;
+            text-align: center;
+            outline: none;
+        }
+
+        .answer-input:focus {
+            border-color: #e69b4a;
+        }
+
+        .submit-btn {
+            background: #e6b17e;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-left: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #d49b62;
+        }
+
+        .feedback-msg {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            padding: 8px 12px;
+            border-radius: 30px;
+            background: #fff1e2;
+            color: #b45f2b;
+        }
+
+        .reset-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            z-index: 100;
+            font-family: monospace;
+            transition: 0.2s;
+            border: 1px solid #d4af37;
+        }
+
+        .reset-btn:hover {
+            background: #d4af37;
+            color: #1c2415;
+        }
+
+        @media (max-width: 850px) {
+            .card { width: 350px; height: 500px; }
+            .card.open { width: 700px; }
+            .inner-left, .inner-right { padding: 20px 18px; }
+            .instruction-card { padding: 20px 18px; }
+            .main-text { font-size: 1rem; }
+            .puzzle-link-btn { padding: 10px 24px; font-size: 0.95rem; }
+        }
+
+        @media (max-width: 750px) {
+            .card { width: 320px; height: 480px; }
+            .card.open { width: 640px; }
+            .inner-left, .inner-right { padding: 15px 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="card-container">
+    <div class="card" id="birthdayCard">
+        <div class="card-face card-front" id="cardFront">
+            <div class="flowers">
+                <div class="flower flower1">🌸</div>
+                <div class="flower flower2">🌼</div>
+                <div class="flower flower3">🌻</div>
+                <div class="flower flower4">🌺</div>
+                <div class="flower flower5">🌷</div>
+                <div class="flower flower6">🌸</div>
+                <div class="flower flower7">🌼</div>
+                <div class="flower flower8">🌹</div>
+            </div>
+            <h1>Happy Birthday</h1>
+            <div class="flap-icon">📬 flip me open ➡️</div>
+        </div>
+
+        <div class="card-face card-inner">
+            <div class="inner-left" id="leftSidePanel"></div>
+            <div class="inner-right" id="rightSidePanel"></div>
+        </div>
+    </div>
+</div>
+
+<button id="resetGameBtn" class="reset-btn">🔄 Reset Game</button>
+
+<script>
+    const card = document.getElementById('birthdayCard');
+    const cardFront = document.getElementById('cardFront');
+    const leftPanel = document.getElementById('leftSidePanel');
+    const rightPanel = document.getElementById('rightSidePanel');
+    const resetBtn = document.getElementById('resetGameBtn');
+
+    // Use sessionStorage instead of localStorage - resets when tab closes
+    let puzzle1Solved = sessionStorage.getItem('crosswordSolved') === 'true';
+    let puzzle2Solved = sessionStorage.getItem('hangmanSolved') === 'true';
+    let puzzle3Solved = sessionStorage.getItem('finalPuzzleSolved') === 'true';
+    let giftRevealed = sessionStorage.getItem('giftRevealed') === 'true';
+    
+    let puzzleWindow = null;
+
+    function updateCardContent() {
+        // If gift is revealed, show full gift image spanning both pages
+        if (giftRevealed) {
+            // Make both panels merge visually by removing borders
+            document.querySelector('.inner-left').style.borderRight = 'none';
+            document.querySelector('.inner-left').style.padding = '0';
+            document.querySelector('.inner-right').style.padding = '0';
+            
+            leftPanel.innerHTML = '';
+            rightPanel.innerHTML = '';
+            
+            // Create a full-width container that spans both panels
+            const fullGiftContainer = document.createElement('div');
+            fullGiftContainer.className = 'full-gift';
+            fullGiftContainer.style.width = '100%';
+            fullGiftContainer.style.height = '100%';
+            fullGiftContainer.style.display = 'flex';
+            fullGiftContainer.style.justifyContent = 'center';
+            fullGiftContainer.style.alignItems = 'center';
+            fullGiftContainer.style.background = 'linear-gradient(135deg, #fff5e6, #ffe8d4)';
+            
+            const giftImg = document.createElement('img');
+            giftImg.src = 'gift.jpg';
+            giftImg.alt = 'Birthday Gift';
+            giftImg.style.maxWidth = '90%';
+            giftImg.style.maxHeight = '90%';
+            giftImg.style.objectFit = 'contain';
+            giftImg.style.borderRadius = '20px';
+            giftImg.style.boxShadow = '0 10px 30px rgba(0,0,0,0.2)';
+            giftImg.onerror = () => {
+                giftImg.src = 'https://cdn.pixabay.com/photo/2017/12/10/15/47/gift-3011321_640.png';
+            };
+            
+            fullGiftContainer.appendChild(giftImg);
+            
+            // Insert into left panel and make right panel empty
+            leftPanel.appendChild(fullGiftContainer);
+            rightPanel.innerHTML = '';
+            return;
+        }
+        
+        // Reset border styles if not in gift mode
+        document.querySelector('.inner-left').style.borderRight = '2px dashed #f0e0cd';
+        document.querySelector('.inner-left').style.padding = '30px 25px';
+        document.querySelector('.inner-right').style.padding = '30px 25px';
+        
+        // Update Left Panel (shows solved puzzles)
+        if (puzzle3Solved) {
+            leftPanel.innerHTML = `
+                <div class="puzzle-item solved">
+                    <div class="puzzle-number">🎉 Puzzle 1</div>
+                    First Puzzle - Solved - ✅
+                </div>
+                <div class="puzzle-item solved">
+                    <div class="puzzle-number">🎉 Puzzle 2</div>
+                    Second Puzzle - Solved - ✅
+                </div>
+            `;
+        } else if (puzzle2Solved) {
+            leftPanel.innerHTML = `
+                <div class="puzzle-item solved">
+                    <div class="puzzle-number">🎉 Puzzle 1</div>
+                    First Puzzle - Solved - ✅
+                </div>
+                <div class="puzzle-item solved">
+                    <div class="puzzle-number">🎉 Puzzle 2</div>
+                    Second Puzzle - Solved - ✅
+                </div>
+            `;
+        } else if (puzzle1Solved) {
+            leftPanel.innerHTML = `
+                <div class="puzzle-item solved">
+                    <div class="puzzle-number">🎉 Puzzle 1</div>
+                    First Puzzle - Solved - ✅
+                </div>
+            `;
+        } else {
+            leftPanel.innerHTML = ``;
+        }
+
+        // Update Right Panel
+        if (puzzle3Solved && !giftRevealed) {
+            rightPanel.innerHTML = `
+                <div class="instruction-card">
+                    <div class="main-text">
+                        🧩 Solve the puzzle, remember the clues.<br>
+                        Your gift is waiting at the end for you. 🧩
+                    </div>
+                    <button id="revealGiftBtn" class="reveal-btn">
+                        🎁 Reveal My Gift 🎁
+                    </button>
+                </div>
+            `;
+            
+            const revealBtn = document.getElementById('revealGiftBtn');
+            if (revealBtn) {
+                revealBtn.addEventListener('click', () => {
+                    sessionStorage.setItem('giftRevealed', 'true');
+                    giftRevealed = true;
+                    updateCardContent();
+                });
+            }
+        } else if (puzzle2Solved && !puzzle3Solved) {
+            rightPanel.innerHTML = `
+                <div class="instruction-card">
+                    <div class="main-text">
+                        🧩 Solve the puzzle, remember the clues.<br>
+                        Your gift is waiting at the end for you. 🧩
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="margin: 20px 0;">
+                            <img src="spotify-track.jpg" alt="Spotify Clue" style="max-width: 180px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);" onerror="this.src='https://storage.googleapis.com/pr-newsroom-wp/1/2023/05/Spotify_Primary_Logo_RGB_Green.png'">
+                        </div>
+                        <div style="font-size: 1rem; color: #5a3e2a; margin: 15px 0;">
+                            <strong>What is the name of the town you live in?</strong>
+                        </div>
+                        <div class="answer-area">
+                            <input type="text" id="townAnswer" class="answer-input" placeholder="Type answer here...">
+                            <button id="submitAnswer" class="submit-btn">✨ Submit ✨</button>
+                        </div>
+                        <div id="feedbackMsg" class="feedback-msg"></div>
+                    </div>
+                </div>
+            `;
+            
+            const submitBtn = document.getElementById('submitAnswer');
+            const townInput = document.getElementById('townAnswer');
+            const feedbackMsg = document.getElementById('feedbackMsg');
+            
+            if (submitBtn) {
+                submitBtn.addEventListener('click', () => {
+                    const answer = townInput.value.trim().toLowerCase();
+                    if (answer === 'fredtown') {
+                        sessionStorage.setItem('finalPuzzleSolved', 'true');
+                        puzzle3Solved = true;
+                        updateCardContent();
+                    } else {
+                        feedbackMsg.innerHTML = "❌ Tip: Did you check that playlist??";
+                        feedbackMsg.style.background = "#ffe0d0";
+                        feedbackMsg.style.color = "#ac4e2e";
+                    }
+                    townInput.value = '';
+                });
+            }
+        } else if (puzzle1Solved && !puzzle2Solved) {
+            rightPanel.innerHTML = `
+                <div class="instruction-card">
+                    <div class="main-text">
+                        🧩 Solve the puzzle, remember the clues.<br>
+                        Your gift is waiting at the end for you. 🧩
+                    </div>
+                    <button id="openSecondPuzzle" class="puzzle-link-btn">
+                        🎭 Second Puzzle - Bollywood Hangman 🎭
+                    </button>
+                </div>
+            `;
+            
+            const openBtn = document.getElementById('openSecondPuzzle');
+            if (openBtn) {
+                openBtn.addEventListener('click', () => {
+                    puzzleWindow = window.open('hangman.html', '_blank');
+                });
+            }
+        } else if (!puzzle1Solved) {
+            rightPanel.innerHTML = `
+                <div class="instruction-card">
+                    <div class="main-text">
+                        🧩 Solve the puzzle, remember the clues.<br>
+                        Your gift is waiting at the end for you. 🧩
+                    </div>
+                    <button id="openFirstPuzzle" class="puzzle-link-btn">
+                        📝 First Puzzle - Crossword Puzzle 📝
+                    </button>
+                </div>
+            `;
+            
+            const openBtn = document.getElementById('openFirstPuzzle');
+            if (openBtn) {
+                openBtn.addEventListener('click', () => {
+                    puzzleWindow = window.open('crossword.html', '_blank');
+                });
+            }
+        }
+    }
+
+    function resetGame() {
+        // Clear all sessionStorage
+        sessionStorage.clear();
+        
+        // Reset variables
+        puzzle1Solved = false;
+        puzzle2Solved = false;
+        puzzle3Solved = false;
+        giftRevealed = false;
+        
+        // Reset border styles
+        document.querySelector('.inner-left').style.borderRight = '2px dashed #f0e0cd';
+        document.querySelector('.inner-left').style.padding = '30px 25px';
+        document.querySelector('.inner-right').style.padding = '30px 25px';
+        
+        // Make sure card is closed
+        if (card.classList.contains('open')) {
+            card.classList.remove('open');
+        }
+        
+        // Update content
+        updateCardContent();
+    }
+
+    function openCard() {
+        card.classList.add('open');
+    }
+    
+    cardFront.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!card.classList.contains('open')) {
+            openCard();
+        }
+    });
+    
+    resetBtn.addEventListener('click', resetGame);
+
+    function checkForUpdates() {
+        const newPuzzle1 = sessionStorage.getItem('crosswordSolved') === 'true';
+        const newPuzzle2 = sessionStorage.getItem('hangmanSolved') === 'true';
+        const newPuzzle3 = sessionStorage.getItem('finalPuzzleSolved') === 'true';
+        const newGiftRevealed = sessionStorage.getItem('giftRevealed') === 'true';
+        
+        if (newPuzzle1 !== puzzle1Solved || newPuzzle2 !== puzzle2Solved || 
+            newPuzzle3 !== puzzle3Solved || newGiftRevealed !== giftRevealed) {
+            puzzle1Solved = newPuzzle1;
+            puzzle2Solved = newPuzzle2;
+            puzzle3Solved = newPuzzle3;
+            giftRevealed = newGiftRevealed;
+            updateCardContent();
+        }
+    }
+
+    window.addEventListener('load', () => {
+        if (card.classList.contains('open')) {
+            card.classList.remove('open');
+        }
+        
+        puzzle1Solved = sessionStorage.getItem('crosswordSolved') === 'true';
+        puzzle2Solved = sessionStorage.getItem('hangmanSolved') === 'true';
+        puzzle3Solved = sessionStorage.getItem('finalPuzzleSolved') === 'true';
+        giftRevealed = sessionStorage.getItem('giftRevealed') === 'true';
+        updateCardContent();
+        
+        // Check for updates every second
+        setInterval(checkForUpdates, 1000);
+    });
+
+    // Listen for storage events from child windows (sessionStorage doesn't trigger storage events across tabs)
+    // But we'll use message events instead
+    window.addEventListener('message', (e) => {
+        if (e.data === 'crosswordSolved') {
+            sessionStorage.setItem('crosswordSolved', 'true');
+            checkForUpdates();
+        } else if (e.data === 'hangmanSolved') {
+            sessionStorage.setItem('hangmanSolved', 'true');
+            checkForUpdates();
+        }
+    });
+</script>
+</body>
+</html>

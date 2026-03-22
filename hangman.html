@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎂 Happy Birthday Medha | Bollywood Movie Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            margin: 0;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('hogwarts.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .dark-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .magic-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(212, 175, 55, 0.05) 2%, transparent 2.5%);
+            background-size: 35px 35px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .parchment-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(30, 22, 16, 0.88);
+            backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 245, 180, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f3e3b0, #dbb42c, #b87c10);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            font-family: 'Georgia', serif;
+        }
+
+        .header p {
+            color: #e7cf97;
+            font-style: italic;
+            border-top: 1px dashed #d4af37;
+            border-bottom: 1px dashed #d4af37;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 40px;
+        }
+
+        .progress-bar {
+            background: rgba(0,0,0,0.5);
+            border-radius: 40px;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid #d4af37;
+        }
+
+        .progress-text {
+            color: #ffeaac;
+            font-size: 1.1rem;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .movie-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .movie-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffeaac;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .movie-dot.completed {
+            background: #4caf50;
+            border-color: #88ff88;
+            color: white;
+        }
+
+        .movie-dot.current {
+            background: #d4af37;
+            border-color: #ffeaac;
+            color: #1c2415;
+            box-shadow: 0 0 10px #d4af37;
+        }
+
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .amitabh-area {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(15, 12, 8, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .amitabh-img-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 2px solid #d4af37;
+        }
+
+        .amitabh-img-container img {
+            width: 100%;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .wrong-count {
+            margin-top: 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 40px;
+            padding: 10px 15px;
+            color: #ffeaac;
+            font-weight: bold;
+            font-size: 1rem;
+            font-family: monospace;
+            border: 1px solid #d4af37;
+        }
+
+        .puzzle-area {
+            flex: 1.5;
+            min-width: 380px;
+            background: rgba(15, 12, 8, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .word-container {
+            text-align: center;
+            margin: 20px 0;
+            overflow-x: auto;
+            overflow-y: visible;
+            white-space: normal;
+        }
+
+        .word-letters {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffeaac;
+            background: rgba(0,0,0,0.5);
+            padding: 15px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #d4af37;
+            white-space: nowrap;
+            word-break: keep-all;
+        }
+
+        .word-group {
+            display: inline-block;
+            margin-right: 30px;
+        }
+
+        .letter-slot {
+            display: inline-block;
+            width: 1.8rem;
+            text-align: center;
+            letter-spacing: 0;
+        }
+
+        .guess-area {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .guess-input {
+            padding: 12px 18px;
+            font-size: 1.2rem;
+            text-align: center;
+            width: 80px;
+            border: 2px solid #d4af37;
+            border-radius: 50px;
+            background: #fff9ea;
+            font-weight: bold;
+            font-family: monospace;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .guess-input:focus {
+            border-color: #ffcd6b;
+            box-shadow: 0 0 10px #d4af37;
+        }
+
+        button {
+            padding: 10px 24px;
+            font-size: 0.85rem;
+            margin: 5px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: monospace;
+            transition: all 0.2s;
+            background: #2c241b;
+            border: 1px solid #dbb042;
+            color: #fbeba7;
+        }
+
+        button:hover:not(:disabled) {
+            background: #d4af37;
+            color: #1c2415;
+            transform: scale(0.97);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .continue-btn, .back-btn {
+            background: #4caf50;
+            border-color: #88ff88;
+            color: white;
+            font-size: 1rem;
+            padding: 12px 30px;
+        }
+
+        .continue-btn:hover:not(:disabled), .back-btn:hover:not(:disabled) {
+            background: #2e7d32;
+        }
+
+        .message {
+            text-align: center;
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.5);
+            color: #ffeaac;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        .used-letters {
+            text-align: center;
+            margin: 15px 0;
+            color: #e7cf97;
+            font-size: 0.85rem;
+            background: rgba(0,0,0,0.3);
+            padding: 8px;
+            border-radius: 40px;
+            font-family: monospace;
+        }
+
+        .hint-box {
+            background: rgba(212, 175, 55, 0.15);
+            border-left: 4px solid #d4af37;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 12px;
+            color: #f5e7cf;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
+        .success {
+            color: #88ff88;
+            font-size: 1rem;
+            text-shadow: 0 0 2px #00aa00;
+        }
+
+        .game-over {
+            color: #ffaa88;
+            font-size: 1rem;
+        }
+
+        .congrats {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .success-message {
+            text-align: center;
+            margin-top: 1rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(100, 70, 20, 0.5));
+            border-radius: 60px;
+            padding: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .success-message p {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffeaac;
+            margin: 0 0 15px 0;
+            font-family: 'Georgia', serif;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(100, 70, 20, 0.5)); }
+            50% { transform: scale(1.02); background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), rgba(100, 70, 20, 0.7)); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #c9b27c;
+            font-style: italic;
+        }
+
+        .button-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #b98f4055;
+        }
+
+        .continue-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+<div class="dark-overlay"></div>
+<div class="magic-overlay"></div>
+<div class="parchment-container">
+    <div class="header">
+        <h1>🎂 Happy Birthday Medha 🎂</h1>
+        <p>⚡ Guess the movie before it's too late! ⚡</p>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-text">📽️ Movies Guessed Correctly: <span id="completedCount">0</span> / <span id="totalMovies">3</span></div>
+        <div class="movie-indicator" id="movieIndicator"></div>
+    </div>
+
+    <div class="game-area">
+        <div class="amitabh-area">
+            <div class="amitabh-img-container">
+                <img id="amitabhImage" src="ab1.jpg" alt="Amitabh Bachchan">
+            </div>
+            <div class="wrong-count">
+                ❌ Wrong guesses: <span id="wrongCount">0</span> / <span id="maxWrong">4</span>
+            </div>
+        </div>
+
+        <div class="puzzle-area">
+            <div class="word-container">
+                <div class="word-letters" id="wordDisplay"></div>
+            </div>
+
+            <div class="used-letters">
+                🧐 Letters used: <span id="usedLetters">-</span>
+            </div>
+
+            <div class="guess-area">
+                <input type="text" id="letterInput" class="guess-input" maxlength="1" placeholder="A" autofocus>
+                <button id="checkBtn">🔍 CHECK</button>
+            </div>
+
+            <div class="button-bar">
+                <button id="hintBtn">💡 GET HINT</button>
+                <button id="resetBtn">🔄 RESET MOVIE</button>
+            </div>
+
+            <div id="continueContainer" class="continue-container" style="display: none;"></div>
+
+            <div id="hintBox" class="hint-box" style="display: none;">
+                <strong>🎭 MOVIE DIALOGUE:</strong>
+                <p id="hintText"></p>
+            </div>
+
+            <div id="messageBox" class="message">🪄 Guess a letter to save Amitabh from fire!</div>
+        </div>
+    </div>
+    <footer>~ by uta</footer>
+</div>
+
+<script>
+    const MOVIES = [
+        {
+            name: "PHIR HERA PHERI",
+            displayName: "Phir Hera Pheri",
+            dialogue: "Utha le re baba… utha le… mereko nahi re, in dono ko utha le!",
+            withoutSpaces: "PHIRHERAPHERI",
+            words: ["PHIR", "HERA", "PHERI"]
+        },
+        {
+            name: "GHAJINI",
+            displayName: "Ghajini",
+            dialogue: "Short term memory loss… 15 minute ke baad sab bhool jaata hoon",
+            withoutSpaces: "GHAJINI",
+            words: ["GHAJINI"]
+        },
+        {
+            name: "BAJIRAO MASTANI",
+            displayName: "Bajirao Mastani",
+            dialogue: "Cheeteh ki chaal, baaz ki nazar aur Bajirao ki talwar par sandeh nahi karte",
+            withoutSpaces: "BAJIRAOMASTANI",
+            words: ["BAJIRAO", "MASTANI"]
+        }
+    ];
+
+    const WRONG_IMAGES = ["ab1.jpg", "ab2.jpg", "ab3.jpg", "ab4.jpg"];
+    const SUCCESS_IMAGE = "ab5.jpeg";
+    
+    let currentMovieIndex = 0;
+    let completedMovies = 0;
+    let guessedLetters = [];
+    let wrongGuesses = 0;
+    const MAX_WRONG = 4;
+    let gameActive = true;
+    let audioElement = null;
+    let hintUsed = false;
+    let waitingForContinue = false;
+    let allMoviesCompleted = false;
+
+    function getCurrentMovie() {
+        return MOVIES[currentMovieIndex];
+    }
+
+    function updateMovieIndicator() {
+        const container = document.getElementById("movieIndicator");
+        container.innerHTML = "";
+        for (let i = 0; i < MOVIES.length; i++) {
+            const dot = document.createElement("div");
+            dot.className = "movie-dot";
+            if (i < completedMovies) {
+                dot.classList.add("completed");
+                dot.innerHTML = "✓";
+            } else if (i === currentMovieIndex && gameActive && !waitingForContinue && !allMoviesCompleted) {
+                dot.classList.add("current");
+                dot.innerHTML = i + 1;
+            } else {
+                dot.innerHTML = i + 1;
+            }
+            container.appendChild(dot);
+        }
+        document.getElementById("completedCount").innerText = completedMovies;
+    }
+
+    function updateImage() {
+        const imgElement = document.getElementById("amitabhImage");
+        const imageIndex = Math.min(wrongGuesses, WRONG_IMAGES.length - 1);
+        imgElement.src = WRONG_IMAGES[imageIndex];
+        
+        imgElement.classList.add("shake");
+        setTimeout(() => {
+            imgElement.classList.remove("shake");
+        }, 300);
+    }
+
+    function showSuccessImage() {
+        const imgElement = document.getElementById("amitabhImage");
+        imgElement.src = SUCCESS_IMAGE;
+        imgElement.classList.add("shake");
+        setTimeout(() => {
+            imgElement.classList.remove("shake");
+        }, 300);
+    }
+
+    function updateParentAndClose() {
+        // Set sessionStorage
+        sessionStorage.setItem('hangmanSolved', 'true');
+        
+        // Send message to parent window (the main card)
+        if (window.opener) {
+            try {
+                window.opener.postMessage('hangmanSolved', '*');
+                // Also try to update sessionStorage in parent
+                window.opener.sessionStorage.setItem('hangmanSolved', 'true');
+            } catch(e) {
+                console.log('Could not send message to parent:', e);
+            }
+        }
+        
+        const messageBox = document.getElementById("messageBox");
+        messageBox.innerHTML = `
+            <div class="success-message">
+                <p>🎉✨ CONGRATULATIONS! ✨🎉</p>
+                <p>🎂 HAPPY BIRTHDAY MEDHA! 🎂</p>
+                <button id="closeWindowBtn" class="back-btn">✨ Return to Birthday Card ✨</button>
+                <p style="font-size: 0.8rem; margin-top: 10px;">The card will update automatically when you close this window</p>
+            </div>
+        `;
+        
+        const closeBtn = document.getElementById('closeWindowBtn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                window.close();
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 100);
+            });
+        }
+        
+        document.getElementById("letterInput").disabled = true;
+        document.getElementById("checkBtn").disabled = true;
+        document.getElementById("hintBtn").disabled = true;
+        document.getElementById("resetBtn").disabled = true;
+    }
+
+    function updateDisplay() {
+        const movie = getCurrentMovie();
+        
+        let displayHtml = "";
+        for (let w = 0; w < movie.words.length; w++) {
+            const word = movie.words[w];
+            displayHtml += '<span class="word-group">';
+            for (let i = 0; i < word.length; i++) {
+                const char = word[i];
+                if (guessedLetters.includes(char.toUpperCase())) {
+                    displayHtml += `<span class="letter-slot">${char}</span>`;
+                } else {
+                    displayHtml += `<span class="letter-slot">_</span>`;
+                }
+            }
+            displayHtml += '</span>';
+        }
+        document.getElementById("wordDisplay").innerHTML = displayHtml;
+
+        document.getElementById("wrongCount").innerText = wrongGuesses;
+        document.getElementById("maxWrong").innerText = MAX_WRONG;
+
+        const used = [...new Set(guessedLetters)].sort().join(", ");
+        document.getElementById("usedLetters").innerText = used || "-";
+
+        let allGuessed = true;
+        for (let w = 0; w < movie.words.length; w++) {
+            const word = movie.words[w];
+            for (let i = 0; i < word.length; i++) {
+                const char = word[i];
+                if (!guessedLetters.includes(char.toUpperCase())) {
+                    allGuessed = false;
+                    break;
+                }
+            }
+        }
+
+        if (allGuessed && gameActive && !waitingForContinue && !allMoviesCompleted) {
+            gameActive = false;
+            waitingForContinue = true;
+            showSuccessImage();
+            
+            if (audioElement) {
+                audioElement.pause();
+                audioElement.currentTime = 0;
+                audioElement = null;
+            }
+            
+            completedMovies++;
+            updateMovieIndicator();
+            
+            if (completedMovies === MOVIES.length) {
+                allMoviesCompleted = true;
+                updateParentAndClose();
+            } else {
+                document.getElementById("messageBox").innerHTML = `<div class="success">🎉✨ YOU SAVED AMITABH! ✨🎉<br><br>Movie ${currentMovieIndex + 1}: ${movie.displayName} is correct!</div>`;
+                document.getElementById("letterInput").disabled = true;
+                document.getElementById("checkBtn").disabled = true;
+                document.getElementById("hintBtn").disabled = true;
+                document.getElementById("resetBtn").disabled = true;
+                
+                const continueContainer = document.getElementById("continueContainer");
+                continueContainer.innerHTML = '<button id="continueBtn" class="continue-btn">🎬 NEXT MOVIE →</button>';
+                continueContainer.style.display = "block";
+                
+                document.getElementById("continueBtn").addEventListener("click", loadNextMovie);
+            }
+        }
+    }
+
+    function loadNextMovie() {
+        currentMovieIndex++;
+        guessedLetters = [];
+        wrongGuesses = 0;
+        gameActive = true;
+        hintUsed = false;
+        waitingForContinue = false;
+        
+        const imgElement = document.getElementById("amitabhImage");
+        imgElement.src = WRONG_IMAGES[0];
+        
+        document.getElementById("letterInput").disabled = false;
+        document.getElementById("checkBtn").disabled = false;
+        document.getElementById("hintBtn").disabled = false;
+        document.getElementById("resetBtn").disabled = false;
+        document.getElementById("letterInput").value = "";
+        document.getElementById("hintBox").style.display = "none";
+        document.getElementById("continueContainer").style.display = "none";
+        document.getElementById("messageBox").innerHTML = `🪄 Guess a letter to save Amitabh from fire!`;
+        
+        updateMovieIndicator();
+        updateDisplay();
+        document.getElementById("letterInput").focus();
+    }
+
+    function playAagSound() {
+        if (audioElement) {
+            audioElement.pause();
+            audioElement.currentTime = 0;
+        }
+        audioElement = new Audio('aag.mp3');
+        audioElement.loop = true;
+        audioElement.play().catch(e => {
+            console.log("Audio play failed:", e);
+        });
+    }
+
+    function stopAagSound() {
+        if (audioElement) {
+            audioElement.pause();
+            audioElement.currentTime = 0;
+            audioElement = null;
+        }
+    }
+
+    function guessLetter(letter) {
+        if (!gameActive || waitingForContinue || allMoviesCompleted) {
+            if (allMoviesCompleted) {
+                document.getElementById("messageBox").innerHTML = "<div>🎉 You already completed all movies! 🎉</div>";
+            } else if (waitingForContinue) {
+                document.getElementById("messageBox").innerHTML = "<div>Click NEXT MOVIE to continue!</div>";
+            } else {
+                document.getElementById("messageBox").innerHTML = "<div class='game-over'>🔥 Amitabh is gone! Click RESET MOVIE to try again!</div>";
+            }
+            return;
+        }
+
+        if (!letter || letter.length === 0) {
+            document.getElementById("messageBox").innerHTML = "<div>Enter a letter!</div>";
+            return;
+        }
+
+        if (letter.length > 1) {
+            document.getElementById("messageBox").innerHTML = "<div>Enter only ONE letter!</div>";
+            return;
+        }
+
+        if (!/[A-Z]/i.test(letter)) {
+            document.getElementById("messageBox").innerHTML = "<div>Enter a valid letter (A-Z)!</div>";
+            return;
+        }
+
+        if (guessedLetters.includes(letter)) {
+            document.getElementById("messageBox").innerHTML = `<div>You already guessed "${letter}"!</div>`;
+            return;
+        }
+
+        guessedLetters.push(letter);
+
+        const movie = getCurrentMovie();
+        let isCorrect = movie.withoutSpaces.includes(letter);
+
+        if (!isCorrect) {
+            wrongGuesses++;
+            updateImage();
+            document.getElementById("messageBox").innerHTML = `<div>❌ "${letter}" is NOT in the movie name! Wrong guess ${wrongGuesses}/${MAX_WRONG}</div>`;
+            
+            if (wrongGuesses >= MAX_WRONG) {
+                gameActive = false;
+                document.getElementById("messageBox").innerHTML = `<div class="game-over">💀💀💀 GAME OVER! 💀💀💀<br><br>Amitabh Bachchan is gone!<br><br>Click RESET MOVIE to try again!</div>`;
+                document.getElementById("letterInput").disabled = true;
+                document.getElementById("checkBtn").disabled = true;
+                document.getElementById("hintBtn").disabled = true;
+                playAagSound();
+                updateDisplay();
+                return;
+            }
+        } else {
+            document.getElementById("messageBox").innerHTML = `<div>✅ "${letter}" is correct! Keep going!</div>`;
+        }
+
+        updateDisplay();
+    }
+
+    function showHint() {
+        if (!gameActive || waitingForContinue || allMoviesCompleted) {
+            if (waitingForContinue) {
+                document.getElementById("messageBox").innerHTML = "<div>Click NEXT MOVIE to continue!</div>";
+            } else if (allMoviesCompleted) {
+                document.getElementById("messageBox").innerHTML = "<div>You already completed all movies!</div>";
+            } else {
+                document.getElementById("messageBox").innerHTML = "<div>Game over! Reset the movie to get hints!</div>";
+            }
+            return;
+        }
+        
+        const movie = getCurrentMovie();
+        if (hintUsed) {
+            document.getElementById("hintText").innerHTML = `"${movie.dialogue}"<br><br>That's the only hint! Think harder!`;
+            document.getElementById("hintBox").style.display = "block";
+            return;
+        }
+        
+        document.getElementById("hintText").innerHTML = `"${movie.dialogue}"`;
+        document.getElementById("hintBox").style.display = "block";
+        hintUsed = true;
+        
+        document.getElementById("messageBox").innerHTML = "<div>💡 Remember this dialogue? What movie is it from?</div>";
+    }
+
+    function resetCurrentMovie() {
+        stopAagSound();
+        
+        if (allMoviesCompleted) {
+            currentMovieIndex = 0;
+            completedMovies = 0;
+            allMoviesCompleted = false;
+            waitingForContinue = false;
+        } else if (waitingForContinue) {
+            waitingForContinue = false;
+            completedMovies--;
+            const continueContainer = document.getElementById("continueContainer");
+            continueContainer.innerHTML = '';
+            continueContainer.style.display = "none";
+        } else if (currentMovieIndex < completedMovies) {
+            currentMovieIndex = completedMovies;
+            waitingForContinue = false;
+        }
+        
+        guessedLetters = [];
+        wrongGuesses = 0;
+        gameActive = true;
+        hintUsed = false;
+        waitingForContinue = false;
+        
+        document.getElementById("letterInput").disabled = false;
+        document.getElementById("checkBtn").disabled = false;
+        document.getElementById("hintBtn").disabled = false;
+        document.getElementById("resetBtn").disabled = false;
+        document.getElementById("letterInput").value = "";
+        document.getElementById("hintBox").style.display = "none";
+        document.getElementById("continueContainer").style.display = "none";
+        document.getElementById("messageBox").innerHTML = "🪄 Movie reset! Guess a letter to save Amitabh from fire!";
+        
+        const imgElement = document.getElementById("amitabhImage");
+        imgElement.src = WRONG_IMAGES[0];
+        
+        updateMovieIndicator();
+        updateDisplay();
+        document.getElementById("letterInput").focus();
+    }
+
+    updateMovieIndicator();
+    updateDisplay();
+    
+    document.getElementById("checkBtn").addEventListener("click", () => {
+        const input = document.getElementById("letterInput");
+        const letter = input.value.trim().toUpperCase();
+        guessLetter(letter);
+        input.value = "";
+        input.focus();
+    });
+    
+    document.getElementById("hintBtn").addEventListener("click", showHint);
+    document.getElementById("resetBtn").addEventListener("click", resetCurrentMovie);
+    
+    document.getElementById("letterInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            const letter = this.value.trim().toUpperCase();
+            guessLetter(letter);
+            this.value = "";
+        }
+    });
+</script>
+</body>
+</html>
